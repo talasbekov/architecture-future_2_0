@@ -9,16 +9,24 @@ Terraform-конфигурация (переиспользует модуль `v
 
 ```
 Task2Advanced/
-├── backend.tf                     # backend "s3" → Yandex Object Storage
-├── versions.tf                    # провайдер yandex
+├── backend.tf        # backend "s3" → Yandex Object Storage
+├── versions.tf       # провайдер yandex, required_version >= 1.6
 ├── variables.tf
-├── main.tf                        # module "vm" из Task1Advanced/modules/vm
-├── envs/
-│   ├── dev.tfvars
-│   ├── stage.tfvars
-│   └── prod.tfvars
-└── .github/workflows/terraform.yml
+├── main.tf           # module "vm" из Task1Advanced/modules/vm
+└── envs/
+    ├── dev.tfvars
+    ├── stage.tfvars
+    └── prod.tfvars
 ```
+
+Сам пайплайн лежит в корне репозитория —
+[`.github/workflows/terraform.yml`](../.github/workflows/terraform.yml).
+Это не произвольный выбор: GitHub Actions читает описания workflow только
+из каталога `.github/workflows/` **в корне репозитория**, вложенный
+`Task2Advanced/.github/workflows/` просто игнорировался бы и пайплайн
+никогда бы не запустился. Поэтому файл один, в рабочем месте, а
+относящийся к нему Terraform-код — здесь, в `Task2Advanced/`
+(пайплайн и работает именно с этой директорией через `TF_WORKDIR`).
 
 ## Удалённое состояние
 

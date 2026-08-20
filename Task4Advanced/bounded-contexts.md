@@ -34,7 +34,7 @@ flowchart TB
     end
 
     subgraph Generic["Generic / Platform"]
-        DP["Data Platform\n(Event Backbone, Catalog, IAM)"]
+        DP["Data Platform<br/>(Event Backbone, Catalog, IAM)"]
         SS["Self-Service Analytics"]
     end
 
@@ -43,17 +43,17 @@ flowchart TB
         CAMEL["ESB Camel"]
     end
 
-    PC -- "OHS/PL: PatientRegistered,\nTreatmentEpisodeClosed" --> DP
+    PC -- "OHS/PL: PatientRegistered,<br/>TreatmentEpisodeClosed" --> DP
     AI -- "OHS/PL: DiagnosticStudyCompleted" --> DP
-    FT -- "OHS/PL: LoanAgreementCreated,\nPaymentProcessed" --> DP
-    HQ -- "OHS/PL: StaffChanged,\nInventoryAdjusted" --> DP
-    PI -- "OHS/PL: SupplyShipmentReceived,\nDeviceTelemetryReceived" --> DP
+    FT -- "OHS/PL: LoanAgreementCreated,<br/>PaymentProcessed" --> DP
+    HQ -- "OHS/PL: StaffChanged,<br/>InventoryAdjusted" --> DP
+    PI -- "OHS/PL: SupplyShipmentReceived,<br/>DeviceTelemetryReceived" --> DP
 
     PC <-- "Partnership: пациент → диагностика → лечение" --> AI
     PC -- "Customer/Supplier: биллинг эпизода лечения" --> FT
 
     DP -- "публикует доменные события" --> SS
-    SS -. "ЗАПРЕЩЕНО: мед.карты, история болезни,\nрезультаты исследований" .-> PC
+    SS -. "ЗАПРЕЩЕНО: мед.карты, история болезни,<br/>результаты исследований" .-> PC
     SS -. "ЗАПРЕЩЕНО" .-> AI
 
     DP -- "ACL: события → legacy-протокол" --> CAMEL

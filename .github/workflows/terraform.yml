@@ -4,10 +4,16 @@ on:
   pull_request:
     paths:
       - "Task2Advanced/**"
+      # модуль vm подключается из Task1Advanced — его правки влияют на план
+      - "Task1Advanced/modules/**"
+      - ".github/workflows/terraform.yml"
   push:
     branches: [main]
     paths:
       - "Task2Advanced/**"
+      # модуль vm подключается из Task1Advanced — его правки влияют на план
+      - "Task1Advanced/modules/**"
+      - ".github/workflows/terraform.yml"
   workflow_dispatch:
     inputs:
       environment:

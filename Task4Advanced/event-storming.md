@@ -33,12 +33,12 @@ flowchart LR
     subgraph HQ["Corporate / HQ"]
         direction TB
         cmdInv["🟧 AdjustInventory"] --> evInv["🟨 InventoryAdjusted"]
-        readAgg["🟦 Read Model: консолидированная\nфин. отчётность"]
+        readAgg["🟦 Read Model: консолидированная<br/>фин. отчётность"]
     end
 
     subgraph Analytics["Self-Service Analytics"]
         direction TB
-        readPortal["🟦 Доменные витрины\n(без PHI)"]
+        readPortal["🟦 Доменные витрины<br/>(без PHI)"]
     end
 
     evOpen --> polReq --> cmdStudy
